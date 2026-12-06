@@ -11,14 +11,14 @@ Phases:
     2  greedy     single-pixel +/-1 steps minimizing |logit diff|.
     3  backend    nudge search forcing opposite-sign diffs on both engines.
 
-Differences from the PGD variant (attackgv5):
+Differences from the PGD variant (pgd.py):
     - Phase 1 uses DeepFool instead of STE-PGD: it solves the geometry directly
       and lands on the nearest boundary point, so L2 is smaller.
     - Backends are evaluated through persistent workers (backend_server.py); the
       model loads once and each eval is a forward pass over pipes.
 
 No CLI args; everything lives in the CONFIG block. Run under OpenBLAS:
-    /usr/bin/python-openblas attackgv6.py
+    /usr/bin/python-openblas deepfool.py
 """
 
 # ============================== CONFIG ==============================

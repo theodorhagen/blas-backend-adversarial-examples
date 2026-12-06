@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Persistent BLAS-backend inference server for attackgv6.
+"""Persistent BLAS-backend inference server for deepfool.py.
 
 Launched once per worker per backend, e.g.:
     /app/openblas/venv/bin/python3 backend_server.py model.pt

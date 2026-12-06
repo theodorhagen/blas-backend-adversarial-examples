@@ -12,7 +12,7 @@ Phases:
     3  backend    nudge search forcing opposite-sign diffs on both engines.
 
 No CLI args; everything lives in the CONFIG block. Run under OpenBLAS:
-    /usr/bin/python-openblas attackgv5.py
+    /usr/bin/python-openblas pgd.py
 """
 
 # ============================== CONFIG ==============================

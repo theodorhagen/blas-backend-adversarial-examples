@@ -1,6 +1,6 @@
-# RAID Chimera – Adversarial Inputs Across BLAS Backends
+# Adversarial Examples Across BLAS Backends
 
-Attacks for the **Chimera** challenge of the RAID course. The goal is to perturb 1000 fixed CIFAR-10 images so that the **same** VGG model predicts different classes depending on the BLAS backend that runs it (OpenBLAS vs. BLIS, both single-threaded). The two libraries add up floating-point sums in a different order, so their logits differ by about 1e-7. A *chimera* is an image where the top-1/top-2 logit gap is smaller than this rounding noise. Each image is scored with `1/(1+L2²)` against the original, so smaller perturbations score higher.
+This project builds attacks that exploit floating-point differences between numerical libraries. The goal is to perturb 1000 fixed CIFAR-10 images so that the **same** VGG model predicts different classes depending on the BLAS backend that runs it (OpenBLAS vs. BLIS, both single-threaded). The two libraries add up floating-point sums in a different order, so their logits differ by about 1e-7. A *chimera* is an image where the top-1/top-2 logit gap is smaller than this rounding noise. Each image is scored with `1/(1+L2²)` against the original, so smaller perturbations score higher.
 
 ## Approach
 Both solutions use a three-phase pipeline based on the Chimera construction of Möller et al. (ICML 2025):
@@ -13,7 +13,7 @@ Both solutions use a three-phase pipeline based on the Chimera construction of M
 
 `backend_server.py` keeps one inference server per backend running and loads the model only once. This cuts each backend evaluation from about 0.5–2 s to about 10 ms. `deepfool_ceiling_analysis.py` computes a gradient-only lower bound on the chimera distance, which gives a theoretical score ceiling.
 
-## Results (from [`report.txt`](report.txt))
+## Results (full write-up in [`REPORT.md`](REPORT.md))
 | Solution | Chimeras found | Total score |
 |---|---|---|
 | A – PGD seed | 1000 / 1000 | ~792 |
@@ -33,4 +33,4 @@ python deepfool_ceiling_analysis.py   # score ceiling estimate
 The generated chimera images and per-image logs are not part of the repository.
 
 ## Context
-University course project (RAID challenge "Chimera"). Author: Theodor Hagen.
+University course project: challenge "Chimera" of the RAID course. Author: Theodor Hagen.
