@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets - never commit
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# OS / editor
+.DS_Store
+__MACOSX/
+.idea/
+.vscode/
+
+# Challenge assets and generated outputs (not included)
+model.pt
+*.pt
+*.pth
+images/
+attacks/
+attacks_json/
+chimeras/
+logs/
